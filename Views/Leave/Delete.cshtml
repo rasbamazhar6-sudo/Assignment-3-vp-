@@ -1,0 +1,63 @@
+@model LeaveManagementSystem.Models.LeaveModel
+@{
+    ViewData["Title"] = "Delete Leave Request";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-exclamation-triangle"></i> Delete Leave Request
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <i class="bi bi-exclamation-triangle"></i> Are you sure you want to delete this leave request? This action cannot be undone.
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-4">Employee</dt>
+                    <dd class="col-sm-8"><strong>@(Model.Employee?.Name ?? "N/A")</strong></dd>
+
+                    <dt class="col-sm-4">Leave Type</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.LeaveType)</dd>
+
+                    <dt class="col-sm-4">Dates</dt>
+                    <dd class="col-sm-8">
+                        @Model.StartDate.ToShortDateString() - @Model.EndDate.ToShortDateString()
+                    </dd>
+
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Status == "Approved")
+                        {
+                            <span class="badge bg-success">@Model.Status</span>
+                        }
+                        else if (Model.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">@Model.Status</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">@Model.Status</span>
+                        }
+                    </dd>
+                </dl>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="LeaveId" />
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

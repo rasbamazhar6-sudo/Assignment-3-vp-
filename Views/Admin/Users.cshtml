@@ -1,0 +1,112 @@
+@model List<LeaveManagementSystem.Controllers.UserRoleViewModel>
+@{
+    ViewData["Title"] = "Manage Users & Roles";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">
+        <i class="bi bi-people-fill"></i> Manage Users & Roles
+    </h2>
+    <a asp-controller="Employees" asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Employees
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header text-white" style="background: linear-gradient(135deg, #B8A9D9 0%, #A8D5E2 100%);">
+        <h4 class="mb-0">
+            <i class="bi bi-shield-check"></i> User Role Management
+        </h4>
+    </div>
+    <div class="card-body">
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Email / Username</th>
+                            <th>Current Roles</th>
+                            <th>Assign Role</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@user.Email</strong>
+                                    <br />
+                                    <small class="text-muted">@user.UserName</small>
+                                </td>
+                                <td>
+                                    @if (user.CurrentRoles.Any())
+                                    {
+                                        @foreach (var role in user.CurrentRoles)
+                                        {
+                                            <span class="badge @(role == "Admin" ? "bg-danger" : "bg-primary") me-1">
+                                                @role
+                                            </span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No roles assigned</span>
+                                    }
+                                </td>
+                                <td>
+                                    <form asp-action="AssignRole" method="post" class="d-inline">
+                                        <input type="hidden" name="userId" value="@user.UserId" />
+                                        <div class="input-group input-group-sm">
+                                            <select name="roleName" class="form-select" required>
+                                                <option value="">-- Select Role --</option>
+                                                @foreach (var role in ViewBag.AvailableRoles as List<string>)
+                                                {
+                                                    @if (!user.CurrentRoles.Contains(role))
+                                                    {
+                                                        <option value="@role">@role</option>
+                                                    }
+                                                }
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Assign this role to @user.Email?');">
+                                                <i class="bi bi-plus-circle"></i> Assign
+                                            </button>
+                                        </div>
+                                    </form>
+                                </td>
+                                <td class="text-end">
+                                    @foreach (var role in user.CurrentRoles)
+                                    {
+                                        <form asp-action="RemoveRole" method="post" class="d-inline">
+                                            <input type="hidden" name="userId" value="@user.UserId" />
+                                            <input type="hidden" name="roleName" value="@role" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                                    onclick="return confirm('Remove @role role from @user.Email?');" 
+                                                    title="Remove @role role">
+                                                <i class="bi bi-x-circle"></i> Remove @role
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+                <p class="text-muted mt-3">No users found.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <i class="bi bi-info-circle"></i> 
+    <strong>Note:</strong> Users need to log out and log back in for role changes to take effect in the navigation menu.
+</div>
+

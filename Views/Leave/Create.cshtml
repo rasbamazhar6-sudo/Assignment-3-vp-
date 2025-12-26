@@ -1,0 +1,112 @@
+@model LeaveManagementSystem.Models.LeaveModel
+@{
+    ViewData["Title"] = "Request Leave";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm border-0">
+            <div class="card-header text-white" style="background: linear-gradient(135deg, #B8A9D9 0%, #A8D5E2 100%);">
+                <h4 class="mb-0">
+                    <i class="bi bi-calendar-plus"></i> Request New Leave
+                </h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" class="needs-validation" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="mb-3">
+                            <label asp-for="EmployeeId" class="form-label"></label>
+                            <select asp-for="EmployeeId" class="form-select" asp-items="ViewBag.EmployeeId" required>
+                                <option value="">-- Select Employee --</option>
+                            </select>
+                            <span asp-validation-for="EmployeeId" class="text-danger"></span>
+                        </div>
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="EmployeeId" />
+                        <div class="mb-3">
+                            <label class="form-label">Employee</label>
+                            <input type="text" class="form-control" value="@ViewData["EmployeeName"]" readonly />
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="LeaveType" class="form-label"></label>
+                        <select asp-for="LeaveType" class="form-select" asp-items="ViewBag.LeaveTypes" required>
+                            <option value="">-- Select Leave Type --</option>
+                        </select>
+                        <span asp-validation-for="LeaveType" class="text-danger"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="StartDate" class="form-label"></label>
+                            <input asp-for="StartDate" type="date" class="form-control" required />
+                            <span asp-validation-for="StartDate" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="EndDate" class="form-label"></label>
+                            <input asp-for="EndDate" type="date" class="form-control" required />
+                            <span asp-validation-for="EndDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Reason" class="form-label"></label>
+                        <textarea asp-for="Reason" class="form-control" rows="4" placeholder="Enter reason for leave..."></textarea>
+                        <span asp-validation-for="Reason" class="text-danger"></span>
+                    </div>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="mb-3">
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select">
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                    }
+                    else
+                    {
+                        <input type="hidden" asp-for="Status" value="Pending" />
+                    }
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[type="date"][asp-for="StartDate"]').setAttribute('min', today);
+            document.querySelector('input[type="date"][asp-for="EndDate"]').setAttribute('min', today);
+            
+            // Update end date minimum when start date changes
+            document.querySelector('input[type="date"][asp-for="StartDate"]').addEventListener('change', function() {
+                const startDate = this.value;
+                document.querySelector('input[type="date"][asp-for="EndDate"]').setAttribute('min', startDate);
+            });
+        });
+    </script>
+}
+

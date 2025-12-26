@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-gradient bg-primary text-white rounded-3 p-5 mb-4 shadow">
+            <div class="container-fluid py-5 text-center">
+                <h1 class="display-4 fw-bold">
+                    <i class="bi bi-calendar-check"></i> Welcome to Leave Management
+                </h1>
+                <p class="lead fs-4">Streamline your leave requests with ease and efficiency</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <hr class="my-4 bg-white">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <p class="fs-5">You are logged in as <strong>Administrator</strong></p>
+                        <a class="btn btn-light btn-lg mt-3" asp-controller="Leave" asp-action="Index">
+                            <i class="bi bi-list-check"></i> Manage Leave Requests
+                        </a>
+                        <a class="btn btn-outline-light btn-lg mt-3" asp-controller="Employees" asp-action="Index">
+                            <i class="bi bi-people"></i> Manage Employees
+                        </a>
+                    }
+                    else if (User.IsInRole("Employee"))
+                    {
+                        <p class="fs-5">Welcome back, <strong>@User.Identity.Name</strong></p>
+                        <a class="btn btn-light btn-lg mt-3" asp-controller="Leave" asp-action="Create">
+                            <i class="bi bi-plus-circle"></i> Request Leave
+                        </a>
+                        <a class="btn btn-outline-light btn-lg mt-3" asp-controller="Leave" asp-action="Index">
+                            <i class="bi bi-calendar-event"></i> View My Leaves
+                        </a>
+                    }
+                }
+                else
+                {
+                    <hr class="my-4 bg-white">
+                    <p class="fs-5">Please login to access the system</p>
+                    <a class="btn btn-light btn-lg mt-3" asp-area="Identity" asp-page="/Account/Login">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                    <a class="btn btn-outline-light btn-lg mt-3" asp-area="Identity" asp-page="/Account/Register">
+                        <i class="bi bi-person-plus"></i> Register
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-calendar3" style="font-size: 3rem; color: #B8A9D9;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Easy Leave Requests</h5>
+                <p class="card-text text-muted">Submit leave requests with just a few clicks. Track your requests in real-time.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-speedometer2" style="font-size: 3rem; color: #A8D5E2;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Quick Approval</h5>
+                <p class="card-text text-muted">Administrators can quickly review and approve leave requests with instant notifications.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-graph-up" style="font-size: 3rem; color: #B8E6B8;"></i>
+                </div>
+                <h5 class="card-title fw-bold">Track & Analytics</h5>
+                <p class="card-text text-muted">Monitor leave patterns and generate reports for better workforce management.</p>
+            </div>
+        </div>
+    </div>
+</div>

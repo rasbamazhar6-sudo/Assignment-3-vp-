@@ -1,0 +1,242 @@
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+  background: linear-gradient(to bottom, #faf9f7, #f5f3f0);
+  min-height: 100vh;
+  color: #4a4a4a;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* Card enhancements - elegant pastel */
+.card {
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  border-radius: 12px !important;
+  border: 1px solid rgba(184, 169, 217, 0.2) !important;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(184, 169, 217, 0.08);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(184, 169, 217, 0.15) !important;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  border-bottom: 1px solid rgba(184, 169, 217, 0.2);
+}
+
+/* Table enhancements - pastel */
+.table-hover tbody tr:hover {
+  background-color: rgba(184, 169, 217, 0.08);
+}
+
+.table thead {
+  background-color: rgba(184, 169, 217, 0.1);
+  color: #6b5b95;
+}
+
+/* Badge enhancements - pastel colors */
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.7em;
+  border-radius: 12px;
+}
+
+.badge.bg-success {
+  background-color: #B8E6B8 !important;
+  color: #2d5a2d;
+}
+
+.badge.bg-warning {
+  background-color: #FFE5D4 !important;
+  color: #8b5a3c;
+}
+
+.badge.bg-danger {
+  background-color: #F5C2C7 !important;
+  color: #8b3a3f;
+}
+
+.badge.bg-info {
+  background-color: #A8D5E2 !important;
+  color: #2d4a5a;
+}
+
+.badge.bg-secondary {
+  background-color: #E8E8E8 !important;
+  color: #5a5a5a;
+}
+
+/* Form enhancements - pastel theme */
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1.5px solid #D4C5E8;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #B8A9D9;
+  box-shadow: 0 0 0 0.2rem rgba(184, 169, 217, 0.15);
+  background-color: #ffffff;
+  outline: none;
+}
+
+/* Jumbotron gradient - soft pastel */
+.bg-gradient {
+  background: linear-gradient(135deg, #B8A9D9 0%, #D4C5E8 50%, #E8DDF5 100%);
+  box-shadow: 0 4px 20px rgba(184, 169, 217, 0.2);
+}
+
+/* Animation for alerts */
+.alert {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button group spacing */
+.btn-group .btn {
+  margin-right: 0.25rem;
+}
+
+.btn-group .btn:last-child {
+  margin-right: 0;
+}
+
+/* Button enhancements - pastel theme */
+.btn {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  font-weight: 500;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(184, 169, 217, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #B8A9D9 0%, #A8D5E2 100%);
+  color: #4a4a4a;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #A8D5E2 0%, #B8A9D9 100%);
+  color: #2a2a2a;
+}
+
+.btn-light {
+  background-color: #ffffff;
+  color: #6b5b95;
+  border: 1px solid #D4C5E8;
+}
+
+.btn-light:hover {
+  background-color: #f8f8f8;
+  color: #5a4a85;
+  border-color: #B8A9D9;
+}
+
+.btn-outline-light {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+}
+
+/* Navbar enhancements - pastel */
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.nav-link {
+  transition: color 0.2s ease-in-out;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: rgba(255, 255, 255, 0.95) !important;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+}
+
+/* Footer - pastel */
+footer {
+  margin-top: auto;
+  background: linear-gradient(to bottom, #f5f3f0, #e8e5e0) !important;
+  border-top: 1px solid rgba(184, 169, 217, 0.2);
+}
+
+/* Alert enhancements - pastel */
+.alert-success {
+  background-color: #E8F5E9;
+  border-color: #B8E6B8;
+  color: #2d5a2d;
+}
+
+.alert-danger {
+  background-color: #FFEBEE;
+  border-color: #F5C2C7;
+  color: #8b3a3f;
+}
+
+.alert-warning {
+  background-color: #FFF3E0;
+  border-color: #FFE5D4;
+  color: #8b5a3c;
+}
+
+.alert-info {
+  background-color: #E0F2F1;
+  border-color: #A8D5E2;
+  color: #2d4a5a;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+  
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .btn-group .btn {
+    margin-bottom: 0.25rem;
+    margin-right: 0;
+  }
+}

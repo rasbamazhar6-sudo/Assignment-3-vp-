@@ -1,0 +1,148 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.LeaveModel>
+@{
+    ViewData["Title"] = User.IsInRole("Admin") ? "Leave Requests" : "My Leaves";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">
+        <i class="bi bi-calendar-event"></i> @ViewData["Title"]
+    </h2>
+    @if (User.IsInRole("Employee"))
+    {
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Request Leave
+        </a>
+    }
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <th>Employee</th>
+                            }
+                            <th>Leave Type</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var leave in Model)
+                        {
+                            <tr>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <td>
+                                        <strong>@(leave.Employee?.Name ?? "N/A")</strong>
+                                        <br />
+                                        <small class="text-muted">@(leave.Employee?.Email ?? "")</small>
+                                    </td>
+                                }
+                                <td>
+                                    <span class="badge bg-info">
+                                        <i class="bi bi-tag"></i> @Html.DisplayFor(modelItem => leave.LeaveType)
+                                    </span>
+                                </td>
+                                <td>
+                                    <i class="bi bi-calendar-event text-muted"></i> 
+                                    @leave.StartDate.ToShortDateString()
+                                </td>
+                                <td>
+                                    <i class="bi bi-calendar-event-fill text-muted"></i> 
+                                    @leave.EndDate.ToShortDateString()
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">@leave.Duration day(s)</span>
+                                </td>
+                                <td>
+                                    @if (leave.Status == "Approved")
+                                    {
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-check-circle"></i> @leave.Status
+                                        </span>
+                                    }
+                                    else if (leave.Status == "Rejected")
+                                    {
+                                        <span class="badge bg-danger">
+                                            <i class="bi bi-x-circle"></i> @leave.Status
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning">
+                                            <i class="bi bi-clock"></i> @leave.Status
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <small class="text-muted">@leave.CreatedDate.ToShortDateString()</small>
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Details" asp-route-id="@leave.LeaveId" class="btn btn-sm btn-outline-info" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@leave.LeaveId" class="btn btn-sm btn-outline-primary" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            @if (leave.Status == "Pending")
+                                            {
+                                                <form asp-action="Approve" asp-route-id="@leave.LeaveId" method="post" class="d-inline">
+                                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Approve" onclick="return confirm('Approve this leave request?');">
+                                                        <i class="bi bi-check"></i>
+                                                    </button>
+                                                </form>
+                                                <form asp-action="Reject" asp-route-id="@leave.LeaveId" method="post" class="d-inline">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Reject" onclick="return confirm('Reject this leave request?');">
+                                                        <i class="bi bi-x"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                            <a asp-action="Delete" asp-route-id="@leave.LeaveId" class="btn btn-sm btn-outline-danger" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        }
+                                        else if (User.IsInRole("Employee") && leave.Status == "Pending")
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@leave.LeaveId" class="btn btn-sm btn-outline-primary" title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@leave.LeaveId" class="btn btn-sm btn-outline-danger" title="Cancel" onclick="return confirm('Cancel this leave request?');">
+                                                <i class="bi bi-x-circle"></i>
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+                <p class="text-muted mt-3">
+                    No leave requests found.
+                    @if (User.IsInRole("Employee"))
+                    {
+                        <a asp-action="Create">Request your first leave</a>
+                    }
+                </p>
+            </div>
+        }
+    </div>
+</div>
